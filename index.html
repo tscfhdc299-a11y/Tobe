@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="To Be">
+<title>To Be — полный тренажёр</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f7fb; --card: #fff; --text: #172033; --muted: #667085;
+    --accent: #2563eb; --ok: #15803d; --bad: #b91c1c; --border: #dbe2ef;
+    --soft: #eef2ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1220; --card: #111c33; --text: #eef2ff; --muted: #a5b4cf;
+      --accent: #60a5fa; --ok: #4ade80; --bad: #f87171; --border: #263450;
+      --soft: #17233d;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--text);
+    padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 10px; }
+  h1 small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 4px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 15px; font-weight: 600;
+    cursor: pointer;
+  }
+  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  details {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 10px;
+  }
+  details summary {
+    cursor: pointer; font-weight: 700; font-size: 16px; list-style: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: "▸"; color: var(--accent); transition: transform .2s; }
+  details[open] summary::before { transform: rotate(90deg); }
+  details .content { margin-top: 12px; font-size: 15px; line-height: 1.55; }
+  details .content p { margin: 8px 0; }
+  details .content ul { padding-left: 20px; margin: 8px 0; }
+  details .content li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  th, td { padding: 8px; border: 1px solid var(--border); text-align: left; }
+  th { background: var(--soft); font-weight: 700; }
+  code, .hl {
+    background: var(--soft); padding: 1px 6px; border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px;
+  }
+  .ex { color: var(--muted); font-style: italic; }
+  .bad { color: var(--bad); }
+  .good { color: var(--ok); }
+
+  /* Practice */
+  #mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 380px) { #mode-grid { grid-template-columns: 1fr; } }
+  .mode-btn {
+    padding: 16px 14px; border-radius: 14px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); text-align: left; cursor: pointer;
+    display: flex; flex-direction: column; gap: 4px; min-height: 72px;
+  }
+  .mode-btn span { font-weight: 700; font-size: 15px; }
+  .mode-btn small { color: var(--muted); font-size: 12px; }
+  .mode-btn:active { transform: scale(0.98); }
+  .mode-btn.mix { grid-column: 1 / -1; background: var(--accent); color: #fff; border-color: var(--accent); }
+  .mode-btn.mix small { color: rgba(255,255,255,0.8); }
+
+  #quiz-view { display: flex; flex-direction: column; gap: 12px; }
+  .quiz-top { display: flex; align-items: center; gap: 10px; }
+  .back-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .progress-bar { flex: 1; height: 6px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .progress-text { font-size: 13px; color: var(--muted); text-align: right; min-width: 100px; }
+  .question-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 18px;
+  }
+  #question-text { font-size: 20px; font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
+  #options { display: grid; gap: 9px; }
+  .option {
+    width: 100%; padding: 14px 16px; border-radius: 12px;
+    border: 1px solid var(--border); background: transparent; color: var(--text);
+    font-size: 16px; font-weight: 600; text-align: left; cursor: pointer;
+  }
+  .option:active { transform: scale(0.99); }
+  .option.correct { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, transparent); }
+  .option.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 16%, transparent); }
+  .option:disabled { cursor: default; }
+  #feedback { min-height: 40px; margin-top: 14px; font-size: 15px; line-height: 1.4; }
+  #feedback.ok { color: var(--ok); }
+  #feedback.bad { color: var(--bad); }
+  #next-btn {
+    width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: 12px;
+    background: var(--accent); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  #result-view {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 24px; text-align: center;
+  }
+  #result-view h2 { margin: 0 0 12px; font-size: 20px; }
+  #result-score { font-size: 40px; font-weight: 800; margin: 8px 0; }
+  #result-grade { font-size: 16px; color: var(--muted); margin-bottom: 20px; }
+  .result-btns { display: grid; gap: 10px; }
+  .result-btns button {
+    padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--border); background: transparent; color: var(--text);
+  }
+  .result-btns button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>To Be — полный тренажёр
+    <small>Все формы: am/is/are · was/were · will be · отрицания · вопросы · краткие ответы</small>
+  </h1>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="theory">📖 Теория</button>
+    <button class="tab" data-tab="practice">🎯 Практика</button>
+  </div>
+
+  <!-- ================= THEORY ================= -->
+  <section id="theory-section">
+
+    <details open>
+      <summary>1. Что такое глагол to be</summary>
+      <div class="content">
+        <p>Глагол <b>to be</b> — один из главных в английском. Он переводится как «быть», «находиться», «являться».</p>
+        <p>В русском в настоящем времени мы говорим «Я студент» — без глагола. Но в английском to be <b>обязателен</b>: <span class="hl">I am a student</span>.</p>
+        <p>To be меняется в зависимости от:</p>
+        <ul>
+          <li><b>времени</b>: настоящее, прошлое, будущее;</li>
+          <li><b>лица и числа</b> подлежащего.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>2. Когда использовать to be</summary>
+      <div class="content">
+        <ul>
+          <li><b>Кто / что это:</b> <span class="ex">I am a teacher. It is a cat. They are students.</span></li>
+          <li><b>Национальность / происхождение:</b> <span class="ex">She is Russian. I am from Moscow.</span></li>
+          <li><b>Возраст:</b> <span class="ex">He is 25.</span></li>
+          <li><b>Характеристика:</b> <span class="ex">The room is big. She is nice.</span></li>
+          <li><b>Состояние / чувства:</b> <span class="ex">I am tired. He is hungry. We are happy.</span></li>
+          <li><b>Местоположение:</b> <span class="ex">We are at school. The keys are on the table.</span></li>
+          <li><b>Погода:</b> <span class="ex">It is cold. It was sunny yesterday.</span></li>
+          <li><b>Время:</b> <span class="ex">It is 5 o'clock.</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>3. Present Simple: am / is / are</summary>
+      <div class="content">
+        <table>
+          <tr><th>Кто</th><th>Форма</th><th>Пример</th></tr>
+          <tr><td>I</td><td><b>am</b></td><td>I am a student.</td></tr>
+          <tr><td>He / She / It</td><td><b>is</b></td><td>She is my sister.</td></tr>
+          <tr><td>You / We / They</td><td><b>are</b></td><td>They are at home.</td></tr>
+        </table>
+        <p><b>Сокращения:</b> I'm, you're, he's, she's, it's, we're, they're.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>4. Past Simple: was / were</summary>
+      <div class="content">
+        <table>
+          <tr><th>Кто</th><th>Форма</th><th>Пример</th></tr>
+          <tr><td>I / He / She / It</td><td><b>was</b></td><td>I was at home yesterday.</td></tr>
+          <tr><td>You / We / They</td><td><b>were</b></td><td>They were happy.</td></tr>
+        </table>
+        <p><b>Сокращения (только в отрицании):</b> wasn't, weren't.</p>
+        <p>Слова-маркеры: <span class="ex">yesterday, last week, two days ago, in 2020</span>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>5. Future Simple: will be</summary>
+      <div class="content">
+        <p>Для всех лиц и чисел используется одна форма: <b>will be</b>.</p>
+        <p><span class="ex">I will be at work tomorrow. She will be a doctor. They will be late.</span></p>
+        <p><b>Сокращение:</b> I'll be, you'll be, he'll be…</p>
+        <p><b>Отрицание:</b> will not be = <b>won't be</b>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>6. Отрицания</summary>
+      <div class="content">
+        <p>Просто добавь <b>not</b> после формы to be.</p>
+        <table>
+          <tr><th>Утверждение</th><th>Отрицание</th><th>Сокращение</th></tr>
+          <tr><td>I am</td><td>I am not</td><td><b>I'm not</b></td></tr>
+          <tr><td>He / She / It is</td><td>… is not</td><td><b>isn't</b></td></tr>
+          <tr><td>You / We / They are</td><td>… are not</td><td><b>aren't</b></td></tr>
+          <tr><td>I / He / She / It was</td><td>… was not</td><td><b>wasn't</b></td></tr>
+          <tr><td>You / We / They were</td><td>… were not</td><td><b>weren't</b></td></tr>
+          <tr><td>… will be</td><td>… will not be</td><td><b>won't be</b></td></tr>
+        </table>
+        <p class="bad">❌ amn't — такой формы не существует! Только <b>I'm not</b>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>7. Вопросы</summary>
+      <div class="content">
+        <p>Просто <b>поменяй подлежащее и форму to be</b> местами.</p>
+        <table>
+          <tr><th>Утверждение</th><th>Вопрос</th></tr>
+          <tr><td>You are OK.</td><td><b>Are you</b> OK?</td></tr>
+          <tr><td>She is at home.</td><td><b>Is she</b> at home?</td></tr>
+          <tr><td>They were happy.</td><td><b>Were they</b> happy?</td></tr>
+          <tr><td>He was at school.</td><td><b>Was he</b> at school?</td></tr>
+          <tr><td>You will be there.</td><td><b>Will you be</b> there?</td></tr>
+        </table>
+        <p>Если есть вопросительное слово — ставим его в начало: <span class="ex">Where are you? Why is he sad? When will you be free?</span></p>
+      </div>
+    </details>
+
+    <details>
+      <summary>8. Краткие ответы</summary>
+      <div class="content">
+        <table>
+          <tr><th>Вопрос</th><th>Да</th><th>Нет</th></tr>
+          <tr><td>Am I late?</td><td>Yes, I am.</td><td>No, I'm not.</td></tr>
+          <tr><td>Is he a doctor?</td><td>Yes, he is.</td><td>No, he isn't.</td></tr>
+          <tr><td>Are they ready?</td><td>Yes, they are.</td><td>No, they aren't.</td></tr>
+          <tr><td>Was she here?</td><td>Yes, she was.</td><td>No, she wasn't.</td></tr>
+          <tr><td>Were you there?</td><td>Yes, I was.</td><td>No, I wasn't.</td></tr>
+          <tr><td>Will you be there?</td><td>Yes, I will.</td><td>No, I won't.</td></tr>
+        </table>
+        <p class="bad">❌ Yes, I'm. / Yes, he's. — в положительном кратком ответе <b>нельзя сокращать</b>.</p>
+        <p class="good">✅ Yes, I am. / Yes, he is.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>9. Сокращения</summary>
+      <div class="content">
+        <table>
+          <tr><th>Полная форма</th><th>Сокращение</th></tr>
+          <tr><td>I am</td><td>I'm</td></tr>
+          <tr><td>You are</td><td>You're</td></tr>
+          <tr><td>He is</td><td>He's</td></tr>
+          <tr><td>She is</td><td>She's</td></tr>
+          <tr><td>It is</td><td>It's</td></tr>
+          <tr><td>We are</td><td>We're</td></tr>
+          <tr><td>They are</td><td>They're</td></tr>
+          <tr><td>is not / are not</td><td>isn't / aren't</td></tr>
+          <tr><td>was not / were not</td><td>wasn't / weren't</td></tr>
+          <tr><td>will not</td><td>won't</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details>
+      <summary>10. Частые ошибки</summary>
+      <div class="content">
+        <ul>
+          <li class="bad">❌ I student. → <span class="good">✅ I am a student.</span></li>
+          <li class="bad">❌ He are my friend. → <span class="good">✅ He is my friend.</span></li>
+          <li class="bad">❌ I amn't tired. → <span class="good">✅ I'm not tired.</span></li>
+          <li class="bad">❌ She no is here. → <span class="good">✅ She isn't here.</span></li>
+          <li class="bad">❌ Are you a student? — Yes, I'm. → <span class="good">✅ Yes, I am.</span></li>
+          <li class="bad">❌ They was happy. → <span class="good">✅ They were happy.</span></li>
+          <li class="bad">❌ I will am late. → <span class="good">✅ I will be late.</span></li>
+          <li class="bad">❌ He not was at home. → <span class="good">✅ He wasn't at home.</span></li>
+        </ul>
+      </div>
+    </details>
+
+  </section>
+
+  <!-- ================= PRACTICE ================= -->
+  <section id="practice-section" hidden>
+
+    <div id="mode-grid"></div>
+
+    <div id="quiz-view" hidden>
+      <div class="quiz-top">
+        <button class="back-btn" id="quiz-back">← Назад</button>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div class="progress-text" id="progress-text"></div>
+      <div class="question-card">
+        <div id="question-text"></div>
+        <div id="options"></div>
+        <div id="feedback" class="feedback"></div>
+        <button id="next-btn" hidden>Дальше →</button>
+      </div>
+    </div>
+
+    <div id="result-view" hidden>
+      <h2>Результат</h2>
+      <div id="result-score"></div>
+      <div id="result-grade"></div>
+      <div class="result-btns">
+        <button class="primary" id="restart-btn">Ещё раз</button>
+        <button id="to-modes-btn">К режимам</button>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<script>
+/* ================= DATA ================= */
+
+const POOLS = {
+  present: [
+    ["I ___ a student.", ["am","is","are"], 0, "I → am"],
+    ["She ___ my sister.", ["am","is","are"], 1, "She → is"],
+    ["They ___ at work.", ["am","is","are"], 2, "They → are"],
+    ["It ___ a cat.", ["am","is","are"], 1, "It → is"],
+    ["We ___ from Russia.", ["am","is","are"], 2, "We → are"],
+    ["You ___ late.", ["am","is","are"], 2, "You → are"],
+    ["He ___ a doctor.", ["am","is","are"], 1, "He → is"],
+    ["My parents ___ kind.", ["am","is","are"], 2, "My parents = they → are"],
+    ["The book ___ interesting.", ["am","is","are"], 1, "The book = it → is"],
+    ["I ___ hungry.", ["am","is","are"], 0, "I → am"],
+    ["Anna and I ___ students.", ["am","is","are"], 2, "Anna and I = we → are"],
+    ["The cats ___ on the sofa.", ["am","is","are"], 2, "The cats = they → are"],
+    ["This ___ my phone.", ["am","is","are"], 1, "This = it → is"],
+    ["Those ___ my friends.", ["am","is","are"], 2, "Those = they → are"],
+    ["My brother ___ tall.", ["am","is","are"], 1, "My brother = he → is"],
+    ["You and Tom ___ good friends.", ["am","is","are"], 2, "You and Tom = they → are"],
+    ["It ___ cold today.", ["am","is","are"], 1, "It → is"],
+    ["We ___ ready.", ["am","is","are"], 2, "We → are"],
+    ["The children ___ at school.", ["am","is","are"], 2, "The children = they → are"],
+    ["I ___ from London.", ["am","is","are"], 0, "I → am"]
+  ],
+  past: [
+    ["I ___ at home yesterday.", ["was","were"], 0, "I → was"],
+    ["She ___ tired last night.", ["was","were"], 0, "She → was"],
+    ["They ___ at the party.", ["was","were"], 1, "They → were"],
+    ["It ___ cold yesterday.", ["was","were"], 0, "It → was"],
+    ["We ___ in Paris last year.", ["was","were"], 1, "We → were"],
+    ["You ___ late.", ["was","were"], 1, "You → were"],
+    ["He ___ a student in 2020.", ["was","were"], 0, "He → was"],
+    ["My parents ___ at work yesterday.", ["was","were"], 1, "My parents = they → were"],
+    ["The movie ___ boring.", ["was","were"], 0, "The movie = it → was"],
+    ["I ___ hungry after school.", ["was","were"], 0, "I → was"],
+    ["The children ___ happy.", ["was","were"], 1, "The children = they → were"],
+    ["Anna and I ___ friends at school.", ["was","were"], 1, "Anna and I = we → were"],
+    ["The cats ___ on the sofa last night.", ["was","were"], 1, "The cats = they → were"],
+    ["This ___ my favorite song.", ["was","were"], 0, "This = it → was"],
+    ["Those ___ my ideas.", ["was","were"], 1, "Those = they → were"],
+    ["My brother ___ at school yesterday.", ["was","were"], 0, "My brother = he → was"],
+    ["You and Tom ___ at the meeting.", ["was","were"], 1, "You and Tom = they → were"],
+    ["It ___ a good day.", ["was","were"], 0, "It → was"],
+    ["We ___ busy last week.", ["was","were"], 1, "We → were"],
+    ["I ___ tired yesterday.", ["was","were"], 0, "I → was"]
+  ],
+  future: [
+    ["I ___ be at work tomorrow.", ["will","am","was"], 0, "Future: will be"],
+    ["She ___ be here soon.", ["will","is","was"], 0, "Future: will be"],
+    ["They ___ be late.", ["will","are","were"], 0, "Future: will be"],
+    ["It ___ be cold tomorrow.", ["will","is","was"], 0, "Future: will be"],
+    ["We ___ be ready.", ["will","are","were"], 0, "Future: will be"],
+    ["He ___ be a doctor.", ["will","is","was"], 0, "Future: will be"],
+    ["You ___ be happy.", ["will","are","were"], 0, "Future: will be"],
+    ["The test ___ be easy.", ["will","is","was"], 0, "Future: will be"],
+    ["I ___ be there.", ["will","am","was"], 0, "Future: will be"],
+    ["They ___ be friends.", ["will","are","were"], 0, "Future: will be"],
+    ["We ___ be late.", ["will","are","were"], 0, "Future: will be"],
+    ["The weather ___ be nice tomorrow.", ["will","is","was"], 0, "Future: will be"],
+    ["My friends ___ be at the party.", ["will","are","were"], 0, "Future: will be"],
+    ["You ___ be OK.", ["will","are","were"], 0, "Future: will be"],
+    ["It ___ be a great day.", ["will","is","was"], 0, "Future: will be"]
+  ],
+  negative: [
+    ["«I am tired» → выбери отрицание:", ["I am not tired.", "I isn't tired.", "I aren't tired."], 0, "I → am not (I'm not)"],
+    ["«He is a driver» → выбери отрицание:", ["He isn't a driver.", "He am not a driver.", "He aren't a driver."], 0, "He → isn't"],
+    ["«We are busy» → выбери отрицание:", ["We aren't busy.", "We isn't busy.", "We am not busy."], 0, "We → aren't"],
+    ["«It is cold» → выбери отрицание:", ["It isn't cold.", "It aren't cold.", "It am not cold."], 0, "It → isn't"],
+    ["«They are students» → выбери отрицание:", ["They aren't students.", "They isn't students.", "They am not students."], 0, "They → aren't"],
+    ["«She is at home» → выбери отрицание:", ["She isn't at home.", "She aren't at home.", "She am not at home."], 0, "She → isn't"],
+    ["«You are late» → выбери отрицание:", ["You aren't late.", "You isn't late.", "You am not late."], 0, "You → aren't"],
+    ["«I was at home» → выбери отрицание:", ["I wasn't at home.", "I weren't at home.", "I am not at home."], 0, "I → wasn't"],
+    ["«They were happy» → выбери отрицание:", ["They weren't happy.", "They wasn't happy.", "They aren't happy."], 0, "They → weren't"],
+    ["«She was tired» → выбери отрицание:", ["She wasn't tired.", "She weren't tired.", "She isn't tired."], 0, "She → wasn't"],
+    ["«We were at the party» → выбери отрицание:", ["We weren't at the party.", "We wasn't at the party.", "We aren't at the party."], 0, "We → weren't"],
+    ["«He will be here» → выбери отрицание:", ["He won't be here.", "He doesn't be here.", "He isn't be here."], 0, "will not = won't"],
+    ["«They will be ready» → выбери отрицание:", ["They won't be ready.", "They don't be ready.", "They aren't be ready."], 0, "will not = won't"],
+    ["«I will be late» → выбери отрицание:", ["I won't be late.", "I don't be late.", "I am not be late."], 0, "will not = won't"]
+  ],
+  question: [
+    ["«You are OK» → выбери вопрос:", ["Are you OK?", "Is you OK?", "Am you OK?"], 0, "You → are; Are you…?"],
+    ["«She is at home» → выбери вопрос:", ["Is she at home?", "Are she at home?", "Am she at home?"], 0, "She → is; Is she…?"],
+    ["«They are students» → выбери вопрос:", ["Are they students?", "Is they students?", "Am they students?"], 0, "They → are; Are they…?"],
+    ["«It is your bag» → выбери вопрос:", ["Is it your bag?", "Are it your bag?", "Am it your bag?"], 0, "It → is; Is it…?"],
+    ["«He was at school» → выбери вопрос:", ["Was he at school?", "Were he at school?", "Is he at school?"], 0, "He → was; Was he…?"],
+    ["«They were happy» → выбери вопрос:", ["Were they happy?", "Was they happy?", "Are they happy?"], 0, "They → were; Were they…?"],
+    ["«We were late» → выбери вопрос:", ["Were we late?", "Was we late?", "Are we late?"], 0, "We → were; Were we…?"],
+    ["«You will be there» → выбери вопрос:", ["Will you be there?", "Do you be there?", "Are you be there?"], 0, "Future: Will you be…?"],
+    ["«She will be a doctor» → выбери вопрос:", ["Will she be a doctor?", "Does she be a doctor?", "Is she be a doctor?"], 0, "Future: Will she be…?"],
+    ["«I am right» → выбери вопрос:", ["Am I right?", "Is I right?", "Are I right?"], 0, "I → am; Am I…?"]
+  ],
+  short: [
+    ["Are you happy?", ["Yes, I am.", "Yes, I'm.", "Yes, I do."], 0, "В кратком ответе нельзя сокращать: Yes, I am."],
+    ["Is he a doctor?", ["Yes, he is.", "Yes, he's.", "Yes, he does."], 0, "Yes, he is. (не he's)"],
+    ["Are they students?", ["Yes, they are.", "Yes, they're.", "Yes, they do."], 0, "Yes, they are."],
+    ["Was she at home?", ["Yes, she was.", "Yes, she's.", "Yes, she did."], 0, "Yes, she was."],
+    ["Were you late?", ["Yes, I was.", "Yes, I were.", "Yes, I did."], 0, "Yes, I was."],
+    ["Will you be there?", ["Yes, I will.", "Yes, I am.", "Yes, I do."], 0, "Yes, I will."],
+    ["Is it cold?", ["No, it isn't.", "No, it's not cold.", "No, it doesn't."], 0, "Отриц. краткий ответ: No, it isn't."],
+    ["Are you tired?", ["No, I'm not.", "No, I amn't.", "No, I don't."], 0, "I'm not (не amn't)"],
+    ["Were they happy?", ["No, they weren't.", "No, they wasn't.", "No, they aren't."], 0, "They weren't."],
+    ["Was he at school?", ["No, he wasn't.", "No, he weren't.", "No, he isn't."], 0, "He wasn't."]
+  ],
+  translate: [
+    ["Переведи: «Я студент».", ["I am a student.", "I student.", "I be a student."], 0, "Нужен am перед a student."],
+    ["Переведи: «Она не дома».", ["She isn't at home.", "She not at home.", "She no is at home."], 0, "isn't = is not"],
+    ["Переведи: «Ты голоден?»", ["Are you hungry?", "Do you hungry?", "You are hungry?"], 0, "Вопрос: Are you…?"],
+    ["Переведи: «Мы не готовы».", ["We aren't ready.", "We not ready.", "We don't ready."], 0, "aren't = are not"],
+    ["Переведи: «Это твоя книга?»", ["Is it your book?", "It is your book?", "Does it your book?"], 0, "Is it…?"],
+    ["Переведи: «Он был врачом».", ["He was a doctor.", "He were a doctor.", "He is a doctor."], 0, "Past: He was."],
+    ["Переведи: «Они были счастливы».", ["They were happy.", "They was happy.", "They are happy."], 0, "They → were."],
+    ["Переведи: «Я не был дома вчера».", ["I wasn't at home yesterday.", "I weren't at home yesterday.", "I not was at home yesterday."], 0, "I → wasn't."],
+    ["Переведи: «Ты будешь там завтра?»", ["Will you be there tomorrow?", "Do you be there tomorrow?", "Are you be there tomorrow?"], 0, "Will you be…?"],
+    ["Переведи: «Это будет интересно».", ["It will be interesting.", "It will interesting.", "It is will interesting."], 0, "will be (пропускать нельзя)"]
+  ],
+  contraction: [
+    ["Сокращение для «I am»:", ["I'm", "I'am", "Im"], 0, "I am = I'm"],
+    ["Сокращение для «You are»:", ["You're", "Youre", "Your"], 0, "You are = You're"],
+    ["Сокращение для «He is»:", ["He's", "Hes", "He'is"], 0, "He is = He's"],
+    ["Сокращение для «She is»:", ["She's", "Shes", "She'is"], 0, "She is = She's"],
+    ["Сокращение для «It is»:", ["It's", "Its", "It'is"], 0, "It is = It's"],
+    ["Сокращение для «We are»:", ["We're", "Were", "We'are"], 0, "We are = We're"],
+    ["Сокращение для «They are»:", ["They're", "Theyre", "Their"], 0, "They are = They're"],
+    ["Сокращение для «is not»:", ["isn't", "is'nt", "isnot"], 0, "is not = isn't"],
+    ["Сокращение для «are not»:", ["aren't", "are'nt", "arenot"], 0, "are not = aren't"],
+    ["Сокращение для «was not»:", ["wasn't", "was'nt", "wasnot"], 0, "was not = wasn't"],
+    ["Сокращение для «were not»:", ["weren't", "were'nt", "werenot"], 0, "were not = weren't"],
+    ["Сокращение для «will not»:", ["won't", "willn't", "willnot"], 0, "will not = won't"]
+  ]
+};
+
+const MODES = [
+  { id: "present",    name: "Present: am / is / are" },
+  { id: "past",       name: "Past: was / were" },
+  { id: "future",     name: "Future: will be" },
+  { id: "negative",   name: "Отрицания" },
+  { id: "question",   name: "Вопросы" },
+  { id: "short",      name: "Краткие ответы" },
+  { id: "translate",  name: "Перевод RU → EN" },
+  { id: "contraction",name: "Сокращения" },
+  { id: "mix",        name: "Всё вместе", mix: true }
+];
+
+/* ================= STATE ================= */
+
+let currentPool = [];
+let qIndex = 0;
+let correctCount = 0;
+let answered = false;
+let lastMode = "present";
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* ================= HELPERS ================= */
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function mixPool() {
+  const all = Object.values(POOLS).flat();
+  return shuffle(all).slice(0, 25);
+}
+
+/* ================= TABS ================= */
+
+$$(".tab").forEach(t => {
+  t.addEventListener("click", () => {
+    $$(".tab").forEach(x => x.classList.toggle("active", x === t));
+    const name = t.dataset.tab;
+    $("#theory-section").hidden = name !== "theory";
+    $("#practice-section").hidden = name !== "practice";
+    if (name === "practice") {
+      // если квиз уже идёт — не сбрасываем; иначе показываем выбор режима
+      if ($("#quiz-view").hidden && $("#result-view").hidden) {
+        $("#mode-grid").hidden = false;
+      }
+    }
+  });
+});
+
+/* ================= MODES GRID ================= */
+
+function renderModes() {
+  const grid = $("#mode-grid");
+  grid.innerHTML = "";
+  MODES.forEach(m => {
+    const count = m.mix
+      ? 25
+      : POOLS[m.id].length;
+    const btn = document.createElement("button");
+    btn.className = "mode-btn" + (m.mix ? " mix" : "");
+    btn.innerHTML = `<span>${m.name}</span><small>${count} заданий</small>`;
+    btn.addEventListener("click", () => startMode(m.id));
+    grid.appendChild(btn);
+  });
+}
+
+/* ================= QUIZ ================= */
+
+function startMode(modeId) {
+  lastMode = modeId;
+  currentPool = modeId === "mix" ? mixPool() : shuffle(POOLS[modeId]);
+  qIndex = 0;
+  correctCount = 0;
+  answered = false;
+
+  $("#mode-grid").hidden = true;
+  $("#result-view").hidden = true;
+  $("#quiz-view").hidden = false;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const item = currentPool[qIndex];
+  const [prompt, options, answer, explain] = item;
+
+  const pct = (qIndex / currentPool.length) * 100;
+  $("#progress-fill").style.width = pct + "%";
+  $("#progress-text").textContent = `${qIndex + 1} / ${currentPool.length} · Счёт: ${correctCount}`;
+
+  $("#question-text").textContent = prompt;
+
+  const opts = $("#options");
+  opts.innerHTML = "";
+  options.forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.className = "option";
+    b.textContent = opt;
+    b.addEventListener("click", () => answerQuestion(i, b));
+    opts.appendChild(b);
+  });
+
+  $("#feedback").textContent = "";
+  $("#feedback").className = "feedback";
+  $("#next-btn").hidden = true;
+}
+
+function answerQuestion(idx, btn) {
+  if (answered) return;
+  answered = true;
+
+  const item = currentPool[qIndex];
+  const options = item[1];
+  const answer = item[2];
+  const explain = item[3];
+  const buttons = [...$("#options").children];
+
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === answer) b.classList.add("correct");
+  });
+
+  if (idx === answer) {
+    correctCount++;
+    $("#feedback").textContent = "✅ Верно! " + explain;
+    $("#feedback").className = "feedback ok";
+  } else {
+    btn.classList.add("wrong");
+    $("#feedback").textContent = "❌ Правильно: " + options[answer] + ". " + explain;
+    $("#feedback").className = "feedback bad";
+  }
+
+  $("#progress-text").textContent = `${qIndex + 1} / ${currentPool.length} · Счёт: ${correctCount}`;
+  $("#next-btn").hidden = false;
+  $("#next-btn").textContent = (qIndex + 1 >= currentPool.length) ? "Результат" : "Дальше →";
+}
+
+function nextQuestion() {
+  if (qIndex + 1 >= currentPool.length) {
+    showResult();
+    return;
+  }
+  qIndex++;
+  renderQuestion();
+}
+
+function showResult() {
+  const total = currentPool.length;
+  const pct = Math.round((correctCount / total) * 100);
+
+  $("#quiz-view").hidden = true;
+  $("#result-view").hidden = false;
+
+  $("#result-score").textContent = `${correctCount} / ${total}`;
+
+  let grade;
+  if (pct === 100) grade = "Идеально! 🏆 Все формы to be под контролем.";
+  else if (pct >= 90) grade = "Отлично! 🎉";
+  else if (pct >= 70) grade = "Хорошо! 👍 Ещё немного тренировки.";
+  else if (pct >= 50) grade = "Неплохо, но стоит повторить теорию.";
+  else grade = "Загляни в раздел «Теория» и попробуй снова.";
+
+  $("#result-grade").innerHTML = `<strong>${pct}%</strong><br>${grade}`;
+}
+
+/* ================= BUTTONS ================= */
+
+$("#next-btn").addEventListener("click", nextQuestion);
+
+$("#quiz-back").addEventListener("click", () => {
+  $("#quiz-view").hidden = true;
+  $("#result-view").hidden = true;
+  $("#mode-grid").hidden = false;
+});
+
+$("#restart-btn").addEventListener("click", () => startMode(lastMode));
+
+$("#to-modes-btn").addEventListener("click", () => {
+  $("#result-view").hidden = true;
+  $("#mode-grid").hidden = false;
+});
+
+/* ================= INIT ================= */
+
+renderModes();
+</script>
+</body>
+</html>
