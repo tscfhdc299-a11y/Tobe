@@ -87,7 +87,8 @@
     background: var(--card); border: 1px solid var(--border); border-radius: 18px;
     padding: 20px;
   }
-  #question-text { font-size: 20px; font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
+  #question-text { font-size: 20px; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+  #hint-text { font-size: 14px; color: var(--muted); margin-bottom: 16px; font-style: italic; }
   
   input[type="text"] {
     width: 100%; padding: 15px; font-size: 18px; font-weight: 600;
@@ -144,7 +145,7 @@
 <body>
 <div class="wrap">
   <h1>To Be — Pro
-    <small>Максимальная теория и 250+ упражнений</small>
+    <small>Максимальная теория, 250+ упражнений и словарь</small>
   </h1>
 
   <div class="tabs">
@@ -155,7 +156,6 @@
 
   <!-- THEORY -->
   <section id="theory-section">
-    
     <details open>
       <summary>1. Что такое to be и зачем он нужен</summary>
       <div class="content">
@@ -188,7 +188,6 @@
     <details>
       <summary>3. Сокращения (Как говорят носители)</summary>
       <div class="content">
-        <p>В разговорной речи to be почти всегда сокращается. Это не два разных слова, а одно.</p>
         <table>
           <tr><th>Полная форма</th><th>Сокращение</th><th>Пример</th></tr>
           <tr><td>I am</td><td><b>I'm</b></td><td>I'm tired.</td></tr>
@@ -220,54 +219,23 @@
     </details>
 
     <details>
-      <summary>5. Вопросы (Как спросить?)</summary>
+      <summary>5. Вопросы и краткие ответы</summary>
       <div class="content">
-        <p>В английском языке вопрос задается путем перестановки: глагол to be ставится на первое место, перед подлежащим.</p>
-        <p><b>Формула:</b> <span class="hl">To Be (am/is/are/was/were/will) + Кто? + ... ?</span></p>
+        <p>Вопрос задается путем перестановки: глагол to be ставится на первое место.</p>
+        <p><b>Формула:</b> <span class="hl">To Be + Кто? + ... ?</span></p>
         <table>
-          <tr><th>Утверждение</th><th>Вопрос</th><th>Перевод</th></tr>
-          <tr><td>You are OK.</td><td><b>Are you</b> OK?</td><td>Ты в порядке?</td></tr>
-          <tr><td>She is at home.</td><td><b>Is she</b> at home?</td><td>Она дома?</td></tr>
-          <tr><td>They were happy.</td><td><b>Were they</b> happy?</td><td>Они были счастливы?</td></tr>
-          <tr><td>It will be cold.</td><td><b>Will it be</b> cold?</td><td>Будет холодно?</td></tr>
-        </table>
-      </div>
-    </details>
-
-    <details>
-      <summary>6. Вопросительные слова (Где, Почему, Когда...)</summary>
-      <div class="content">
-        <p>Если мы хотим спросить не просто «да/нет», а узнать подробности (где, кто, почему), мы ставим вопросительное слово в самое начало.</p>
-        <p><b>Формула:</b> <span class="hl">Слово + To Be + Кто? + ...?</span></p>
-        <table>
-          <tr><th>Слово</th><th>Перевод</th><th>Пример</th></tr>
-          <tr><td>Where</td><td>Где / Куда</td><td><b>Where are</b> you?</td></tr>
-          <tr><td>Why</td><td>Почему</td><td><b>Why is</b> he sad?</td></tr>
-          <tr><td>When</td><td>Когда</td><td><b>When will</b> you <b>be</b> free?</td></tr>
-          <tr><td>Who</td><td>Кто</td><td><b>Who is</b> she?</td></tr>
-          <tr><td>How</td><td>Как</td><td><b>How are</b> you?</td></tr>
-        </table>
-      </div>
-    </details>
-
-    <details>
-      <summary>7. Краткие ответы (Yes, I am / No, I'm not)</summary>
-      <div class="content">
-        <p>На вопросы с to be не принято отвечать просто «Yes» или «No». Нужно повторить местоимение и глагол.</p>
-        <table>
-          <tr><th>Вопрос</th><th>Да (+) </th><th>Нет (-)</th></tr>
+          <tr><th>Вопрос</th><th>Да (+)</th><th>Нет (-)</th></tr>
           <tr><td>Are you tired?</td><td><b>Yes, I am.</b></td><td><b>No, I'm not.</b></td></tr>
           <tr><td>Is he a doctor?</td><td><b>Yes, he is.</b></td><td><b>No, he isn't.</b></td></tr>
           <tr><td>Were they late?</td><td><b>Yes, they were.</b></td><td><b>No, they weren't.</b></td></tr>
           <tr><td>Will you be there?</td><td><b>Yes, I will.</b></td><td><b>No, I won't.</b></td></tr>
         </table>
-        <p class="bad">❌ В утвердительном кратком ответе НЕЛЬЗЯ сокращать: нельзя сказать «Yes, I'm» или «Yes, he's». Только полностью!</p>
-        <p class="good">✅ Yes, I am. / Yes, he is.</p>
+        <p class="bad">❌ В утвердительном кратком ответе НЕЛЬЗЯ сокращать: нельзя «Yes, I'm» или «Yes, he's». Только полностью!</p>
       </div>
     </details>
-
+    
     <details>
-      <summary>8. Конструкция There is / There are</summary>
+      <summary>6. Конструкция There is / There are</summary>
       <div class="content">
         <p>Эта конструкция переводится как «Есть / Находится» и используется, когда мы говорим о наличии чего-то где-то. Это тоже глагол to be!</p>
         <table>
@@ -280,28 +248,17 @@
     </details>
 
     <details>
-      <summary>9. Частые ошибки (Запомни и не делай так)</summary>
+      <summary>7. Частые ошибки (Запомни и не делай так)</summary>
       <div class="content">
         <ul>
           <li class="bad">❌ I student. → <span class="good">✅ I am a student.</span> (Пропущен глагол)</li>
           <li class="bad">❌ He are my friend. → <span class="good">✅ He is my friend.</span> (Неверная форма: он = is)</li>
           <li class="bad">❌ They was happy. → <span class="good">✅ They were happy.</span> (They = were)</li>
           <li class="bad">❌ I amn't tired. → <span class="good">✅ I'm not tired.</span> (Нет формы amn't)</li>
-          <li class="bad">❌ Are you a student? — Yes, I'm. → <span class="good">✅ Yes, I am.</span> (Нельзя сокращать в коротком ответе)</li>
           <li class="bad">❌ I will am late. → <span class="good">✅ I will be late.</span> (Будущее: will BE)</li>
         </ul>
       </div>
     </details>
-
-    <details>
-      <summary>10. Глагол to be в Continuous (I am doing)</summary>
-      <div class="content">
-        <p>Когда мы говорим о действии, которое происходит прямо сейчас, мы используем конструкцию <b>to be + глагол с -ing</b>.</p>
-        <p><span class="hl">I am reading</span> (Я читаю), <span class="hl">She is sleeping</span> (Она спит).</p>
-        <p>Здесь to be выступает как вспомогательный глагол. Без него предложение будет неверным.</p>
-      </div>
-    </details>
-
   </section>
 
   <!-- PRACTICE -->
@@ -317,6 +274,7 @@
       
       <div class="question-card">
         <div id="question-text"></div>
+        <div id="hint-text"></div>
         <div id="input-area"></div>
         <div id="feedback" class="feedback"></div>
         <button id="submit-btn" class="action-btn">Проверить</button>
@@ -348,237 +306,246 @@
 <script>
 /* ================= DATA & STATE ================= */
 
+/* 
+  Структура:
+  q: вопрос (пропуск ___)
+  a: правильный ответ
+  e: объяснение правила
+  t: полный перевод предложения (hint)
+  h: подсказка по словам (перевод + транскрипция)
+*/
+
 const DB = {
   "present": {
     name: "Present (am/is/are)",
     tag: "present",
     items: [
-      { q: "I ___ a student.", a: "am", e: "I → am" },
-      { q: "She ___ my sister.", a: "is", e: "She → is" },
-      { q: "They ___ at work.", a: "are", e: "They → are" },
-      { q: "It ___ a cat.", a: "is", e: "It → is" },
-      { q: "We ___ from Russia.", a: "are", e: "We → are" },
-      { q: "You ___ late.", a: "are", e: "You → are" },
-      { q: "He ___ a doctor.", a: "is", e: "He → is" },
-      { q: "My parents ___ kind.", a: "are", e: "Parents = they → are" },
-      { q: "The book ___ interesting.", a: "is", e: "Book = it → is" },
-      { q: "I ___ hungry.", a: "am", e: "I → am" },
-      { q: "Anna and I ___ students.", a: "are", e: "Anna and I = we → are" },
-      { q: "The cats ___ on the sofa.", a: "are", e: "Cats = they → are" },
-      { q: "This ___ my phone.", a: "is", e: "This = it → is" },
-      { q: "Those ___ my friends.", a: "are", e: "Those = they → are" },
-      { q: "My brother ___ tall.", a: "is", e: "Brother = he → is" },
-      { q: "You and Tom ___ good friends.", a: "are", e: "You and Tom = they → are" },
-      { q: "It ___ cold today.", a: "is", e: "It → is" },
-      { q: "We ___ ready.", a: "are", e: "We → are" },
-      { q: "The children ___ at school.", a: "are", e: "Children = they → are" },
-      { q: "I ___ from London.", a: "am", e: "I → am" },
-      { q: "The weather ___ nice.", a: "is", e: "Weather = it → is" },
-      { q: "My shoes ___ new.", a: "are", e: "Shoes = they → are" },
-      { q: "The film ___ boring.", a: "is", e: "Film = it → is" },
-      { q: "My friend and I ___ at home.", a: "are", e: "My friend and I = we → are" },
-      { q: "The dog ___ in the garden.", a: "is", e: "Dog = it → is" }
+      { q: "I ___ a student.", a: "am", e: "I → am", t: "Я студент.", h: "student (студент) [ˈstjuːdənt]" },
+      { q: "She ___ my sister.", a: "is", e: "She → is", t: "Она моя сестра.", h: "sister (сестра) [ˈsɪstə]" },
+      { q: "They ___ at work.", a: "are", e: "They → are", t: "Они на работе.", h: "work (работа) [wɜːk]" },
+      { q: "It ___ a cat.", a: "is", e: "It → is", t: "Это кошка.", h: "cat (кошка) [kæt]" },
+      { q: "We ___ from Russia.", a: "are", e: "We → are", t: "Мы из России.", h: "Russia (Россия) [ˈrʌʃə]" },
+      { q: "You ___ late.", a: "are", e: "You → are", t: "Ты опоздал.", h: "late (поздно/опоздавший) [leɪt]" },
+      { q: "He ___ a doctor.", a: "is", e: "He → is", t: "Он врач.", h: "doctor (врач) [ˈdɒktə]" },
+      { q: "My parents ___ kind.", a: "are", e: "Parents = they → are", t: "Мои родители добрые.", h: "parents (родители) [ˈpeərənts]" },
+      { q: "The book ___ interesting.", a: "is", e: "Book = it → is", t: "Книга интересная.", h: "book (книга) [bʊk]" },
+      { q: "I ___ hungry.", a: "am", e: "I → am", t: "Я голоден.", h: "hungry (голодный) [ˈhʌŋɡri]" },
+      { q: "Anna and I ___ students.", a: "are", e: "Anna and I = we → are", t: "Анна и я студенты.", h: "students (студенты) [ˈstjuːdənts]" },
+      { q: "The cats ___ on the sofa.", a: "are", e: "Cats = they → are", t: "Кошки на диване.", h: "cats (кошки) [kæts], sofa (диван) [ˈsəʊfə]" },
+      { q: "This ___ my phone.", a: "is", e: "This = it → is", t: "Это мой телефон.", h: "phone (телефон) [fəʊn]" },
+      { q: "Those ___ my friends.", a: "are", e: "Those = they → are", t: "Те — мои друзья.", h: "friends (друзья) [frendz]" },
+      { q: "My brother ___ tall.", a: "is", e: "Brother = he → is", t: "Мой брат высокий.", h: "brother (брат) [ˈbrʌðə], tall (высокий) [tɔːl]" },
+      { q: "You and Tom ___ good friends.", a: "are", e: "You and Tom = they → are", t: "Ты и Том хорошие друзья.", h: "friends (друзья) [frendz]" },
+      { q: "It ___ cold today.", a: "is", e: "It → is", t: "Сегодня холодно.", h: "cold (холодно) [kəʊld], today (сегодня) [təˈdeɪ]" },
+      { q: "We ___ ready.", a: "are", e: "We → are", t: "Мы готовы.", h: "ready (готовый) [ˈredi]" },
+      { q: "The children ___ at school.", a: "are", e: "Children = they → are", t: "Дети в школе.", h: "children (дети) [ˈtʃɪldrən], school (школа) [skuːl]" },
+      { q: "I ___ from London.", a: "am", e: "I → am", t: "Я из Лондона.", h: "London (Лондон) [ˈlʌndən]" },
+      { q: "The weather ___ nice.", a: "is", e: "Weather = it → is", t: "Погода хорошая.", h: "weather (погода) [ˈweðə], nice (хороший) [naɪs]" },
+      { q: "My shoes ___ new.", a: "are", e: "Shoes = they → are", t: "Мои туфли новые.", h: "shoes (туфли/обувь) [ʃuːz], new (новый) [njuː]" },
+      { q: "The film ___ boring.", a: "is", e: "Film = it → is", t: "Фильм скучный.", h: "film (фильм) [fɪlm], boring (скучный) [ˈbɔːrɪŋ]" },
+      { q: "My friend and I ___ at home.", a: "are", e: "My friend and I = we → are", t: "Мой друг и я дома.", h: "friend (друг) [frend], home (дом) [həʊm]" },
+      { q: "The dog ___ in the garden.", a: "is", e: "Dog = it → is", t: "Собака в саду.", h: "dog (собака) [dɒɡ], garden (сад) [ˈɡɑːdn]" }
     ]
   },
   "past": {
     name: "Past (was/were)",
     tag: "past",
     items: [
-      { q: "I ___ at home yesterday.", a: "was", e: "I → was" },
-      { q: "She ___ tired last night.", a: "was", e: "She → was" },
-      { q: "They ___ at the party.", a: "were", e: "They → were" },
-      { q: "It ___ cold yesterday.", a: "was", e: "It → was" },
-      { q: "We ___ in Paris last year.", a: "were", e: "We → were" },
-      { q: "You ___ late.", a: "were", e: "You → were" },
-      { q: "He ___ a student in 2020.", a: "was", e: "He → was" },
-      { q: "My parents ___ at work.", a: "were", e: "Parents = they → were" },
-      { q: "The movie ___ boring.", a: "was", e: "Movie = it → was" },
-      { q: "I ___ hungry after school.", a: "was", e: "I → was" },
-      { q: "The children ___ happy.", a: "were", e: "Children = they → were" },
-      { q: "Anna and I ___ friends.", a: "were", e: "Anna and I = we → were" },
-      { q: "The cats ___ on the sofa.", a: "were", e: "Cats = they → were" },
-      { q: "This ___ my favorite song.", a: "was", e: "This = it → was" },
-      { q: "Those ___ my ideas.", a: "were", e: "Those = they → were" },
-      { q: "My brother ___ at school.", a: "was", e: "Brother = he → was" },
-      { q: "You and Tom ___ at the meeting.", a: "were", e: "You and Tom = they → were" },
-      { q: "It ___ a good day.", a: "was", e: "It → was" },
-      { q: "We ___ busy last week.", a: "were", e: "We → were" },
-      { q: "The shop ___ open.", a: "was", e: "Shop = it → was" },
-      { q: "My friends ___ in London.", a: "were", e: "Friends = they → were" },
-      { q: "The book ___ on the table.", a: "was", e: "Book = it → was" },
-      { q: "I ___ very tired.", a: "was", e: "I → was" }
+      { q: "I ___ at home yesterday.", a: "was", e: "I → was", t: "Я был дома вчера.", h: "yesterday (вчера) [ˈjestədeɪ]" },
+      { q: "She ___ tired last night.", a: "was", e: "She → was", t: "Она была уставшей прошлой ночью.", h: "tired (уставший) [ˈtaɪəd], last night (прошлой ночью) [lɑːst naɪt]" },
+      { q: "They ___ at the party.", a: "were", e: "They → were", t: "Они были на вечеринке.", h: "party (вечеринка) [ˈpɑːti]" },
+      { q: "It ___ cold yesterday.", a: "was", e: "It → was", t: "Вчера было холодно.", h: "cold (холодно) [kəʊld]" },
+      { q: "We ___ in Paris last year.", a: "were", e: "We → were", t: "Мы были в Париже в прошлом году.", h: "Paris (Париж) [ˈpærɪs], last year (в прошлом году) [lɑːst jɪə]" },
+      { q: "You ___ late.", a: "were", e: "You → were", t: "Ты опоздал.", h: "late (поздно) [leɪt]" },
+      { q: "He ___ a student in 2020.", a: "was", e: "He → was", t: "Он был студентом в 2020.", h: "student (студент) [ˈstjuːdənt]" },
+      { q: "My parents ___ at work.", a: "were", e: "Parents = they → were", t: "Мои родители были на работе.", h: "parents (родители) [ˈpeərənts]" },
+      { q: "The movie ___ boring.", a: "was", e: "Movie = it → was", t: "Фильм был скучным.", h: "movie (фильм) [ˈmuːvi], boring (скучный) [ˈbɔːrɪŋ]" },
+      { q: "I ___ hungry after school.", a: "was", e: "I → was", t: "Я был голоден после школы.", h: "hungry (голодный) [ˈhʌŋɡri], after (после) [ˈɑːftə]" },
+      { q: "The children ___ happy.", a: "were", e: "Children = they → were", t: "Дети были счастливы.", h: "children (дети) [ˈtʃɪldrən], happy (счастливый) [ˈhæpi]" },
+      { q: "Anna and I ___ friends.", a: "were", e: "Anna and I = we → were", t: "Анна и я были друзьями.", h: "friends (друзья) [frendz]" },
+      { q: "The cats ___ on the sofa.", a: "were", e: "Cats = they → were", t: "Кошки были на диване.", h: "cats (кошки) [kæts], sofa (диван) [ˈsəʊfə]" },
+      { q: "This ___ my favorite song.", a: "was", e: "This = it → was", t: "Это была моя любимая песня.", h: "favorite (любимый) [ˈfeɪvərɪt], song (песня) [sɒŋ]" },
+      { q: "Those ___ my ideas.", a: "were", e: "Those = they → were", t: "Те были моими идеями.", h: "ideas (идеи) [aɪˈdɪəz]" },
+      { q: "My brother ___ at school.", a: "was", e: "Brother = he → was", t: "Мой брат был в школе.", h: "brother (брат) [ˈbrʌðə], school (школа) [skuːl]" },
+      { q: "You and Tom ___ at the meeting.", a: "were", e: "You and Tom = they → were", t: "Ты и Том были на встрече.", h: "meeting (встреча) [ˈmiːtɪŋ]" },
+      { q: "It ___ a good day.", a: "was", e: "It → was", t: "Это был хороший день.", h: "good (хороший) [ɡʊd], day (день) [deɪ]" },
+      { q: "We ___ busy last week.", a: "were", e: "We → were", t: "Мы были заняты на прошлой неделе.", h: "busy (занятый) [ˈbɪzi], last week (на прошлой неделе) [lɑːst wiːk]" },
+      { q: "The shop ___ open.", a: "was", e: "Shop = it → was", t: "Магазин был открыт.", h: "shop (магазин) [ʃɒp], open (открытый) [ˈəʊpən]" },
+      { q: "My friends ___ in London.", a: "were", e: "Friends = they → were", t: "Мои друзья были в Лондоне.", h: "friends (друзья) [frendz], London (Лондон) [ˈlʌndən]" },
+      { q: "The book ___ on the table.", a: "was", e: "Book = it → was", t: "Книга была на столе.", h: "book (книга) [bʊk], table (стол) [ˈteɪbl]" },
+      { q: "I ___ very tired.", a: "was", e: "I → was", t: "Я был очень уставшим.", h: "very (очень) [ˈveri], tired (уставший) [ˈtaɪəd]" }
     ]
   },
   "future": {
     name: "Future (will be)",
     tag: "future",
     items: [
-      { q: "I ___ be at work tomorrow.", a: "will", e: "will be" },
-      { q: "She ___ be here soon.", a: "will", e: "will be" },
-      { q: "They ___ be late.", a: "will", e: "will be" },
-      { q: "It ___ be cold tomorrow.", a: "will", e: "will be" },
-      { q: "We ___ be ready.", a: "will", e: "will be" },
-      { q: "He ___ be a doctor.", a: "will", e: "will be" },
-      { q: "You ___ be happy.", a: "will", e: "will be" },
-      { q: "The test ___ be easy.", a: "will", e: "will be" },
-      { q: "I ___ be there.", a: "will", e: "will be" },
-      { q: "They ___ be friends.", a: "will", e: "will be" },
-      { q: "We ___ be late.", a: "will", e: "will be" },
-      { q: "The weather ___ be nice.", a: "will", e: "will be" },
-      { q: "My friends ___ be at the party.", a: "will", e: "will be" },
-      { q: "You ___ be OK.", a: "will", e: "will be" },
-      { q: "It ___ be a great day.", a: "will", e: "will be" },
-      { q: "The film ___ be interesting.", a: "will", e: "will be" },
-      { q: "My brother ___ be 20 next year.", a: "will", e: "will be" },
-      { q: "I ___ be back soon.", a: "will", e: "will be" },
-      { q: "They ___ be happy to see you.", a: "will", e: "will be" },
-      { q: "The book ___ be on the table.", a: "will", e: "will be" }
+      { q: "I ___ be at work tomorrow.", a: "will", e: "will be", t: "Я буду на работе завтра.", h: "tomorrow (завтра) [təˈmɒrəʊ]" },
+      { q: "She ___ be here soon.", a: "will", e: "will be", t: "Она скоро будет здесь.", h: "soon (скоро) [suːn]" },
+      { q: "They ___ be late.", a: "will", e: "will be", t: "Они опоздают.", h: "late (поздно) [leɪt]" },
+      { q: "It ___ be cold tomorrow.", a: "will", e: "will be", t: "Завтра будет холодно.", h: "cold (холодно) [kəʊld]" },
+      { q: "We ___ be ready.", a: "will", e: "will be", t: "Мы будем готовы.", h: "ready (готовый) [ˈredi]" },
+      { q: "He ___ be a doctor.", a: "will", e: "will be", t: "Он будет врачом.", h: "doctor (врач) [ˈdɒktə]" },
+      { q: "You ___ be happy.", a: "will", e: "will be", t: "Ты будешь счастлив.", h: "happy (счастливый) [ˈhæpi]" },
+      { q: "The test ___ be easy.", a: "will", e: "will be", t: "Тест будет легким.", h: "test (тест) [test], easy (легкий) [ˈiːzi]" },
+      { q: "I ___ be there.", a: "will", e: "will be", t: "Я буду там.", h: "there (там) [ðeə]" },
+      { q: "They ___ be friends.", a: "will", e: "will be", t: "Они будут друзьями.", h: "friends (друзья) [frendz]" },
+      { q: "We ___ be late.", a: "will", e: "will be", t: "Мы опоздаем.", h: "late (поздно) [leɪt]" },
+      { q: "The weather ___ be nice.", a: "will", e: "will be", t: "Погода будет хорошей.", h: "weather (погода) [ˈweðə], nice (хороший) [naɪs]" },
+      { q: "My friends ___ be at the party.", a: "will", e: "will be", t: "Мои друзья будут на вечеринке.", h: "friends (друзья) [frendz], party (вечеринка) [ˈpɑːti]" },
+      { q: "You ___ be OK.", a: "will", e: "will be", t: "С тобой все будет хорошо.", h: "OK (хорошо) [ˌəʊˈkeɪ]" },
+      { q: "It ___ be a great day.", a: "will", e: "will be", t: "Это будет отличный день.", h: "great (отличный) [ɡreɪt], day (день) [deɪ]" },
+      { q: "The film ___ be interesting.", a: "will", e: "will be", t: "Фильм будет интересным.", h: "film (фильм) [fɪlm], interesting (интересный) [ˈɪntrəstɪŋ]" },
+      { q: "My brother ___ be 20 next year.", a: "will", e: "will be", t: "Моему брату будет 20 в следующем году.", h: "brother (брат) [ˈbrʌðə], next year (в следующем году) [nekst jɪə]" },
+      { q: "I ___ be back soon.", a: "will", e: "will be", t: "Я скоро вернусь.", h: "back (назад/обратно) [bæk], soon (скоро) [suːn]" },
+      { q: "They ___ be happy to see you.", a: "will", e: "will be", t: "Они будут рады тебя видеть.", h: "happy (счастливый/рад) [ˈhæpi], see (видеть) [siː]" },
+      { q: "The book ___ be on the table.", a: "will", e: "will be", t: "Книга будет на столе.", h: "book (книга) [bʊk], table (стол) [ˈteɪbl]" }
     ]
   },
   "negative": {
     name: "Отрицания",
     tag: "negative",
     items: [
-      { q: "I ___ tired. (полная форма)", a: "am not", e: "I am not" },
-      { q: "He ___ a driver. (сокращение)", a: "isn't", e: "He isn't" },
-      { q: "We ___ busy. (сокращение)", a: "aren't", e: "We aren't" },
-      { q: "It ___ cold. (сокращение)", a: "isn't", e: "It isn't" },
-      { q: "They ___ students. (сокращение)", a: "aren't", e: "They aren't" },
-      { q: "She ___ at home. (сокращение)", a: "isn't", e: "She isn't" },
-      { q: "You ___ late. (сокращение)", a: "aren't", e: "You aren't" },
-      { q: "I ___ at home yesterday. (сокращение)", a: "wasn't", e: "I wasn't" },
-      { q: "They ___ happy. (сокращение)", a: "weren't", e: "They weren't" },
-      { q: "She ___ tired. (сокращение)", a: "wasn't", e: "She wasn't" },
-      { q: "We ___ at the party. (сокращение)", a: "weren't", e: "We weren't" },
-      { q: "He ___ be here. (сокращение)", a: "won't", e: "He won't be" },
-      { q: "They ___ be ready. (сокращение)", a: "won't", e: "They won't be" },
-      { q: "I ___ be late. (сокращение)", a: "won't", e: "I won't be" },
-      { q: "It ___ be easy. (сокращение)", a: "won't", e: "It won't be" },
-      { q: "The book ___ interesting.", a: "isn't", e: "The book isn't" },
-      { q: "My parents ___ at home.", a: "aren't", e: "Parents aren't" },
-      { q: "The cats ___ hungry.", a: "aren't", e: "Cats aren't" },
-      { q: "The movie ___ boring.", a: "wasn't", e: "Movie wasn't" },
-      { q: "The children ___ at school.", a: "weren't", e: "Children weren't" }
+      { q: "I ___ tired. (полная форма)", a: "am not", e: "I am not", t: "Я не устал.", h: "tired (уставший) [ˈtaɪəd]" },
+      { q: "He ___ a driver. (сокращение)", a: "isn't", e: "He isn't", t: "Он не водитель.", h: "driver (водитель) [ˈdraɪvə]" },
+      { q: "We ___ busy. (сокращение)", a: "aren't", e: "We aren't", t: "Мы не заняты.", h: "busy (занятый) [ˈbɪzi]" },
+      { q: "It ___ cold. (сокращение)", a: "isn't", e: "It isn't", t: "Не холодно.", h: "cold (холодно) [kəʊld]" },
+      { q: "They ___ students. (сокращение)", a: "aren't", e: "They aren't", t: "Они не студенты.", h: "students (студенты) [ˈstjuːdənts]" },
+      { q: "She ___ at home. (сокращение)", a: "isn't", e: "She isn't", t: "Она не дома.", h: "home (дом) [həʊm]" },
+      { q: "You ___ late. (сокращение)", a: "aren't", e: "You aren't", t: "Ты не опоздал.", h: "late (поздно) [leɪt]" },
+      { q: "I ___ at home yesterday. (сокращение)", a: "wasn't", e: "I wasn't", t: "Я не был дома вчера.", h: "yesterday (вчера) [ˈjestədeɪ]" },
+      { q: "They ___ happy. (сокращение)", a: "weren't", e: "They weren't", t: "Они не были счастливы.", h: "happy (счастливый) [ˈhæpi]" },
+      { q: "She ___ tired. (сокращение)", a: "wasn't", e: "She wasn't", t: "Она не была уставшей.", h: "tired (уставший) [ˈtaɪəd]" },
+      { q: "We ___ at the party. (сокращение)", a: "weren't", e: "We weren't", t: "Мы не были на вечеринке.", h: "party (вечеринка) [ˈpɑːti]" },
+      { q: "He ___ be here. (сокращение)", a: "won't", e: "He won't be", t: "Он не будет здесь.", h: "here (здесь) [hɪə]" },
+      { q: "They ___ be ready. (сокращение)", a: "won't", e: "They won't be", t: "Они не будут готовы.", h: "ready (готовый) [ˈredi]" },
+      { q: "I ___ be late. (сокращение)", a: "won't", e: "I won't be", t: "Я не опоздаю.", h: "late (поздно) [leɪt]" },
+      { q: "It ___ be easy. (сокращение)", a: "won't", e: "It won't be", t: "Это не будет легко.", h: "easy (легкий) [ˈiːzi]" },
+      { q: "The book ___ interesting.", a: "isn't", e: "The book isn't", t: "Книга не интересная.", h: "book (книга) [bʊk], interesting (интересный) [ˈɪntrəstɪŋ]" },
+      { q: "My parents ___ at home.", a: "aren't", e: "Parents aren't", t: "Мои родители не дома.", h: "parents (родители) [ˈpeərənts]" },
+      { q: "The cats ___ hungry.", a: "aren't", e: "Cats aren't", t: "Кошки не голодны.", h: "cats (кошки) [kæts], hungry (голодный) [ˈhʌŋɡri]" },
+      { q: "The movie ___ boring.", a: "wasn't", e: "Movie wasn't", t: "Фильм не был скучным.", h: "movie (фильм) [ˈmuːvi], boring (скучный) [ˈbɔːrɪŋ]" },
+      { q: "The children ___ at school.", a: "weren't", e: "Children weren't", t: "Дети не были в школе.", h: "children (дети) [ˈtʃɪldrən], school (школа) [skuːl]" }
     ]
   },
   "question": {
     name: "Вопросы",
     tag: "question",
     items: [
-      { q: "___ you OK?", a: "are", e: "Are you OK?" },
-      { q: "___ she at home?", a: "is", e: "Is she at home?" },
-      { q: "___ they students?", a: "are", e: "Are they students?" },
-      { q: "___ it your bag?", a: "is", e: "Is it your bag?" },
-      { q: "___ he at school?", a: "was", e: "Was he at school?" },
-      { q: "___ they happy?", a: "were", e: "Were they happy?" },
-      { q: "___ we late?", a: "were", e: "Were we late?" },
-      { q: "___ you be there?", a: "will", e: "Will you be there?" },
-      { q: "___ she be a doctor?", a: "will", e: "Will she be a doctor?" },
-      { q: "___ I right?", a: "am", e: "Am I right?" },
-      { q: "___ the weather nice?", a: "is", e: "Is the weather nice?" },
-      { q: "___ your friends here?", a: "are", e: "Are your friends here?" },
-      { q: "___ the movie good?", a: "was", e: "Was the movie good?" },
-      { q: "___ the children at home?", a: "were", e: "Were the children at home?" },
-      { q: "___ it be cold tomorrow?", a: "will", e: "Will it be cold?" },
-      { q: "___ you hungry?", a: "are", e: "Are you hungry?" },
-      { q: "___ he a driver?", a: "is", e: "Is he a driver?" },
-      { q: "___ we ready?", a: "are", e: "Are we ready?" },
-      { q: "___ the book on the table?", a: "was", e: "Was the book on the table?" },
-      { q: "___ they at the party?", a: "were", e: "Were they at the party?" }
+      { q: "___ you OK?", a: "are", e: "Are you OK?", t: "Ты в порядке?", h: "OK (в порядке) [ˌəʊˈkeɪ]" },
+      { q: "___ she at home?", a: "is", e: "Is she at home?", t: "Она дома?", h: "home (дом) [həʊm]" },
+      { q: "___ they students?", a: "are", e: "Are they students?", t: "Они студенты?", h: "students (студенты) [ˈstjuːdənts]" },
+      { q: "___ it your bag?", a: "is", e: "Is it your bag?", t: "Это твоя сумка?", h: "bag (сумка) [bæɡ]" },
+      { q: "___ he at school?", a: "was", e: "Was he at school?", t: "Он был в школе?", h: "school (школа) [skuːl]" },
+      { q: "___ they happy?", a: "were", e: "Were they happy?", t: "Они были счастливы?", h: "happy (счастливый) [ˈhæpi]" },
+      { q: "___ we late?", a: "were", e: "Were we late?", t: "Мы опоздали?", h: "late (поздно) [leɪt]" },
+      { q: "___ you be there?", a: "will", e: "Will you be there?", t: "Ты будешь там?", h: "there (там) [ðeə]" },
+      { q: "___ she be a doctor?", a: "will", e: "Will she be a doctor?", t: "Она будет врачом?", h: "doctor (врач) [ˈdɒktə]" },
+      { q: "___ I right?", a: "am", e: "Am I right?", t: "Я прав?", h: "right (правый) [raɪt]" },
+      { q: "___ the weather nice?", a: "is", e: "Is the weather nice?", t: "Погода хорошая?", h: "weather (погода) [ˈweðə], nice (хороший) [naɪs]" },
+      { q: "___ your friends here?", a: "are", e: "Are your friends here?", t: "Твои друзья здесь?", h: "friends (друзья) [frendz], here (здесь) [hɪə]" },
+      { q: "___ the movie good?", a: "was", e: "Was the movie good?", t: "Фильм был хорошим?", h: "movie (фильм) [ˈmuːvi], good (хороший) [ɡʊd]" },
+      { q: "___ the children at home?", a: "were", e: "Were the children at home?", t: "Дети были дома?", h: "children (дети) [ˈtʃɪldrən], home (дом) [həʊm]" },
+      { q: "___ it be cold tomorrow?", a: "will", e: "Will it be cold tomorrow?", t: "Завтра будет холодно?", h: "cold (холодно) [kəʊld], tomorrow (завтра) [təˈmɒrəʊ]" },
+      { q: "___ you hungry?", a: "are", e: "Are you hungry?", t: "Ты голоден?", h: "hungry (голодный) [ˈhʌŋɡri]" },
+      { q: "___ he a driver?", a: "is", e: "Is he a driver?", t: "Он водитель?", h: "driver (водитель) [ˈdraɪvə]" },
+      { q: "___ we ready?", a: "are", e: "Are we ready?", t: "Мы готовы?", h: "ready (готовый) [ˈredi]" },
+      { q: "___ the book on the table?", a: "was", e: "Was the book on the table?", t: "Книга была на столе?", h: "book (книга) [bʊk], table (стол) [ˈteɪbl]" },
+      { q: "___ they at the party?", a: "were", e: "Were they at the party?", t: "Они были на вечеринке?", h: "party (вечеринка) [ˈpɑːti]" }
     ]
   },
   "short": {
     name: "Краткие ответы",
     tag: "short",
     items: [
-      { q: "Are you happy? — Yes, I ___.", a: "am", e: "Yes, I am." },
-      { q: "Is he a doctor? — Yes, he ___.", a: "is", e: "Yes, he is." },
-      { q: "Are they students? — Yes, they ___.", a: "are", e: "Yes, they are." },
-      { q: "Was she at home? — Yes, she ___.", a: "was", e: "Yes, she was." },
-      { q: "Were you late? — Yes, I ___.", a: "was", e: "Yes, I was." },
-      { q: "Will you be there? — Yes, I ___.", a: "will", e: "Yes, I will." },
-      { q: "Is it cold? — No, it ___.", a: "isn't", e: "No, it isn't." },
-      { q: "Are you tired? — No, I ___ not.", a: "am", e: "No, I'm not." },
-      { q: "Were they happy? — No, they ___.", a: "weren't", e: "No, they weren't." },
-      { q: "Was he at school? — No, he ___.", a: "wasn't", e: "No, he wasn't." },
-      { q: "Are you a student? — Yes, I ___.", a: "am", e: "Yes, I am." },
-      { q: "Is she your sister? — Yes, she ___.", a: "is", e: "Yes, she is." },
-      { q: "Are we ready? — Yes, we ___.", a: "are", e: "Yes, we are." },
-      { q: "Was it a good day? — Yes, it ___.", a: "was", e: "Yes, it was." },
-      { q: "Were they at home? — Yes, they ___.", a: "were", e: "Yes, they were." },
-      { q: "Will he be here? — Yes, he ___.", a: "will", e: "Yes, he will." },
-      { q: "Is the book new? — No, it ___.", a: "isn't", e: "No, it isn't." },
-      { q: "Are the cats hungry? — No, they ___.", a: "aren't", e: "No, they aren't." },
-      { q: "Was the movie good? — No, it ___.", a: "wasn't", e: "No, it wasn't." },
-      { q: "Were the children at home? — No, they ___.", a: "weren't", e: "No, they weren't." }
+      { q: "Are you happy? — Yes, I ___.", a: "am", e: "Yes, I am.", t: "Ты счастлив? — Да.", h: "happy (счастливый) [ˈhæpi]" },
+      { q: "Is he a doctor? — Yes, he ___.", a: "is", e: "Yes, he is.", t: "Он врач? — Да.", h: "doctor (врач) [ˈdɒktə]" },
+      { q: "Are they students? — Yes, they ___.", a: "are", e: "Yes, they are.", t: "Они студенты? — Да.", h: "students (студенты) [ˈstjuːdənts]" },
+      { q: "Was she at home? — Yes, she ___.", a: "was", e: "Yes, she was.", t: "Она была дома? — Да.", h: "home (дом) [həʊm]" },
+      { q: "Were you late? — Yes, I ___.", a: "was", e: "Yes, I was.", t: "Ты опоздал? — Да.", h: "late (поздно) [leɪt]" },
+      { q: "Will you be there? — Yes, I ___.", a: "will", e: "Yes, I will.", t: "Ты будешь там? — Да.", h: "there (там) [ðeə]" },
+      { q: "Is it cold? — No, it ___.", a: "isn't", e: "No, it isn't.", t: "Холодно? — Нет.", h: "cold (холодно) [kəʊld]" },
+      { q: "Are you tired? — No, I ___ not.", a: "am", e: "No, I'm not.", t: "Ты устал? — Нет.", h: "tired (уставший) [ˈtaɪəd]" },
+      { q: "Were they happy? — No, they ___.", a: "weren't", e: "No, they weren't.", t: "Они были счастливы? — Нет.", h: "happy (счастливый) [ˈhæpi]" },
+      { q: "Was he at school? — No, he ___.", a: "wasn't", e: "No, he wasn't.", t: "Он был в школе? — Нет.", h: "school (школа) [skuːl]" },
+      { q: "Are you a student? — Yes, I ___.", a: "am", e: "Yes, I am.", t: "Ты студент? — Да.", h: "student (студент) [ˈstjuːdənt]" },
+      { q: "Is she your sister? — Yes, she ___.", a: "is", e: "Yes, she is.", t: "Она твоя сестра? — Да.", h: "sister (сестра) [ˈsɪstə]" },
+      { q: "Are we ready? — Yes, we ___.", a: "are", e: "Yes, we are.", t: "Мы готовы? — Да.", h: "ready (готовый) [ˈredi]" },
+      { q: "Was it a good day? — Yes, it ___.", a: "was", e: "Yes, it was.", t: "Это был хороший день? — Да.", h: "good (хороший) [ɡʊd], day (день) [deɪ]" },
+      { q: "Were they at home? — Yes, they ___.", a: "were", e: "Yes, they were.", t: "Они были дома? — Да.", h: "home (дом) [həʊm]" },
+      { q: "Will he be here? — Yes, he ___.", a: "will", e: "Yes, he will.", t: "Он будет здесь? — Да.", h: "here (здесь) [hɪə]" },
+      { q: "Is the book new? — No, it ___.", a: "isn't", e: "No, it isn't.", t: "Книга новая? — Нет.", h: "book (книга) [bʊk], new (новый) [njuː]" },
+      { q: "Are the cats hungry? — No, they ___.", a: "aren't", e: "No, they aren't.", t: "Кошки голодны? — Нет.", h: "cats (кошки) [kæts], hungry (голодный) [ˈhʌŋɡri]" },
+      { q: "Was the movie good? — No, it ___.", a: "wasn't", e: "No, it wasn't.", t: "Фильм был хорошим? — Нет.", h: "movie (фильм) [ˈmuːvi], good (хороший) [ɡʊd]" },
+      { q: "Were the children at home? — No, they ___.", a: "weren't", e: "No, they weren't.", t: "Дети были дома? — Нет.", h: "children (дети) [ˈtʃɪldrən], home (дом) [həʊm]" }
     ]
   },
   "translate": {
     name: "Перевод RU → EN",
     tag: "translate",
     items: [
-      { q: "«Я студент»", a: "I am a student", e: "I am a student" },
-      { q: "«Она не дома»", a: "She isn't at home", e: "isn't = is not" },
-      { q: "«Ты голоден?»", a: "Are you hungry", e: "Are you hungry?" },
-      { q: "«Мы не готовы»", a: "We aren't ready", e: "aren't = are not" },
-      { q: "«Он был врачом»", a: "He was a doctor", e: "was + a doctor" },
-      { q: "«Я не был дома»", a: "I wasn't at home", e: "I wasn't" },
-      { q: "«Ты будешь там?»", a: "Will you be there", e: "Will you be" },
-      { q: "«Они были счастливы»", a: "They were happy", e: "They were" },
-      { q: "«Это твоя книга?»", a: "Is it your book", e: "Is it" },
-      { q: "«Она будет учителем»", a: "She will be a teacher", e: "will be" },
-      { q: "«Мы дома»", a: "We are at home", e: "We are" },
-      { q: "«Он не голоден»", a: "He isn't hungry", e: "He isn't" },
-      { q: "«Вы были в школе?»", a: "Were you at school", e: "Were you" },
-      { q: "«Я не буду поздно»", a: "I won't be late", e: "won't be" },
-      { q: "«Они сейчас в парке»", a: "They are in the park", e: "They are" },
-      { q: "«Ей 20 лет»", a: "She is 20", e: "She is (без years old в разговорной)" },
-      { q: "«Будет холодно»", a: "It will be cold", e: "It will be" },
-      { q: "«Книга на столе»", a: "The book is on the table", e: "The book is" },
-      { q: "«Мои друзья в Лондоне»", a: "My friends are in London", e: "Friends are" },
-      { q: "«Он не был там»", a: "He wasn't there", e: "He wasn't" }
+      { q: "«Я студент»", a: "I am a student", e: "I am a student", t: "I am a student.", h: "student (студент) [ˈstjuːdənt]" },
+      { q: "«Она не дома»", a: "She isn't at home", e: "isn't = is not", t: "She isn't at home.", h: "home (дом) [həʊm]" },
+      { q: "«Ты голоден?»", a: "Are you hungry", e: "Are you hungry?", t: "Are you hungry?", h: "hungry (голодный) [ˈhʌŋɡri]" },
+      { q: "«Мы не готовы»", a: "We aren't ready", e: "aren't = are not", t: "We aren't ready.", h: "ready (готовый) [ˈredi]" },
+      { q: "«Он был врачом»", a: "He was a doctor", e: "was + a doctor", t: "He was a doctor.", h: "doctor (врач) [ˈdɒktə]" },
+      { q: "«Я не был дома»", a: "I wasn't at home", e: "I wasn't", t: "I wasn't at home.", h: "home (дом) [həʊm]" },
+      { q: "«Ты будешь там?»", a: "Will you be there", e: "Will you be", t: "Will you be there?", h: "there (там) [ðeə]" },
+      { q: "«Они были счастливы»", a: "They were happy", e: "They were", t: "They were happy.", h: "happy (счастливый) [ˈhæpi]" },
+      { q: "«Это твоя книга?»", a: "Is it your book", e: "Is it", t: "Is it your book?", h: "book (книга) [bʊk]" },
+      { q: "«Она будет учителем»", a: "She will be a teacher", e: "will be", t: "She will be a teacher.", h: "teacher (учитель) [ˈtiːtʃə]" },
+      { q: "«Мы дома»", a: "We are at home", e: "We are", t: "We are at home.", h: "home (дом) [həʊm]" },
+      { q: "«Он не голоден»", a: "He isn't hungry", e: "He isn't", t: "He isn't hungry.", h: "hungry (голодный) [ˈhʌŋɡri]" },
+      { q: "«Вы были в школе?»", a: "Were you at school", e: "Were you", t: "Were you at school?", h: "school (школа) [skuːl]" },
+      { q: "«Я не буду поздно»", a: "I won't be late", e: "won't be", t: "I won't be late.", h: "late (поздно) [leɪt]" },
+      { q: "«Они сейчас в парке»", a: "They are in the park", e: "They are", t: "They are in the park.", h: "park (парк) [pɑːk]" },
+      { q: "«Ей 20 лет»", a: "She is 20", e: "She is", t: "She is 20.", h: "years old (лет) [jɪəz əʊld]" },
+      { q: "«Будет холодно»", a: "It will be cold", e: "It will be", t: "It will be cold.", h: "cold (холодно) [kəʊld]" },
+      { q: "«Книга на столе»", a: "The book is on the table", e: "The book is", t: "The book is on the table.", h: "book (книга) [bʊk], table (стол) [ˈteɪbl]" },
+      { q: "«Мои друзья в Лондоне»", a: "My friends are in London", e: "Friends are", t: "My friends are in London.", h: "friends (друзья) [frendz], London (Лондон) [ˈlʌndən]" },
+      { q: "«Он не был там»", a: "He wasn't there", e: "He wasn't", t: "He wasn't there.", h: "there (там) [ðeə]" }
     ]
   },
   "builder": {
     name: "Конструктор",
     tag: "builder",
     items: [
-      { q: "Собери: (студент / я / am / a)", a: "I am a student", words: ["student", "I", "am", "a"], e: "I am a student" },
-      { q: "Собери: (my / is / he / brother)", a: "He is my brother", words: ["my", "is", "he", "brother"], e: "He is my brother" },
-      { q: "Собери: (at / they / home / are)", a: "They are at home", words: ["at", "they", "home", "are"], e: "They are at home" },
-      { q: "Собери: (not / a / she / is / doctor)", a: "She is not a doctor", words: ["not", "a", "she", "is", "doctor"], e: "She is not a doctor" },
-      { q: "Собери: (tired / I / not / am)", a: "I am not tired", words: ["tired", "I", "not", "am"], e: "I am not tired" },
-      { q: "Собери: (from / are / they / Russia)", a: "They are from Russia", words: ["from", "are", "they", "Russia"], e: "They are from Russia" },
-      { q: "Собери: (cold / it / today / is)", a: "It is cold today", words: ["cold", "it", "today", "is"], e: "It is cold today" },
-      { q: "Собери: (a / is / cat / it)", a: "It is a cat", words: ["a", "is", "cat", "it"], e: "It is a cat" },
-      { q: "Собери: (happy / are / we)", a: "We are happy", words: ["happy", "are", "we"], e: "We are happy" },
-      { q: "Собери: (late / you / are)", a: "You are late", words: ["late", "you", "are"], e: "You are late" },
-      { q: "Собери: (was / yesterday / I / busy)", a: "I was busy yesterday", words: ["was", "yesterday", "I", "busy"], e: "I was busy yesterday" },
-      { q: "Собери: (were / they / happy)", a: "They were happy", words: ["were", "they", "happy"], e: "They were happy" },
-      { q: "Собери: (isn't / he / at / home)", a: "He isn't at home", words: ["isn't", "he", "at", "home"], e: "He isn't at home" },
-      { q: "Собери: (are / you / from / where)", a: "Where are you from", words: ["are", "you", "from", "where"], e: "Where are you from?" },
-      { q: "Собери: (be / will / tomorrow / it / cold)", a: "It will be cold tomorrow", words: ["be", "will", "tomorrow", "it", "cold"], e: "It will be cold tomorrow" }
+      { q: "Собери: (студент / я / am / a)", a: "I am a student", words: ["student", "I", "am", "a"], e: "I am a student", t: "Я студент.", h: "student (студент) [ˈstjuːdənt]" },
+      { q: "Собери: (my / is / he / brother)", a: "He is my brother", words: ["my", "is", "he", "brother"], e: "He is my brother", t: "Он мой брат.", h: "brother (брат) [ˈbrʌðə]" },
+      { q: "Собери: (at / they / home / are)", a: "They are at home", words: ["at", "they", "home", "are"], e: "They are at home", t: "Они дома.", h: "home (дом) [həʊm]" },
+      { q: "Собери: (not / a / she / is / doctor)", a: "She is not a doctor", words: ["not", "a", "she", "is", "doctor"], e: "She is not a doctor", t: "Она не врач.", h: "doctor (врач) [ˈdɒktə]" },
+      { q: "Собери: (tired / I / not / am)", a: "I am not tired", words: ["tired", "I", "not", "am"], e: "I am not tired", t: "Я не устал.", h: "tired (уставший) [ˈtaɪəd]" },
+      { q: "Собери: (from / are / they / Russia)", a: "They are from Russia", words: ["from", "are", "they", "Russia"], e: "They are from Russia", t: "Они из России.", h: "Russia (Россия) [ˈrʌʃə]" },
+      { q: "Собери: (cold / it / today / is)", a: "It is cold today", words: ["cold", "it", "today", "is"], e: "It is cold today", t: "Сегодня холодно.", h: "cold (холодно) [kəʊld], today (сегодня) [təˈdeɪ]" },
+      { q: "Собери: (a / is / cat / it)", a: "It is a cat", words: ["a", "is", "cat", "it"], e: "It is a cat", t: "Это кошка.", h: "cat (кошка) [kæt]" },
+      { q: "Собери: (happy / are / we)", a: "We are happy", words: ["happy", "are", "we"], e: "We are happy", t: "Мы счастливы.", h: "happy (счастливый) [ˈhæpi]" },
+      { q: "Собери: (late / you / are)", a: "You are late", words: ["late", "you", "are"], e: "You are late", t: "Ты опоздал.", h: "late (поздно) [leɪt]" },
+      { q: "Собери: (was / yesterday / I / busy)", a: "I was busy yesterday", words: ["was", "yesterday", "I", "busy"], e: "I was busy yesterday", t: "Я был занят вчера.", h: "busy (занятый) [ˈbɪzi], yesterday (вчера) [ˈjestədeɪ]" },
+      { q: "Собери: (were / they / happy)", a: "They were happy", words: ["were", "they", "happy"], e: "They were happy", t: "Они были счастливы.", h: "happy (счастливый) [ˈhæpi]" },
+      { q: "Собери: (isn't / he / at / home)", a: "He isn't at home", words: ["isn't", "he", "at", "home"], e: "He isn't at home", t: "Он не дома.", h: "home (дом) [həʊm]" },
+      { q: "Собери: (are / you / from / where)", a: "Where are you from", words: ["are", "you", "from", "where"], e: "Where are you from?", t: "Откуда ты?", h: "where (где/откуда) [weə]" },
+      { q: "Собери: (be / will / tomorrow / it / cold)", a: "It will be cold tomorrow", words: ["be", "will", "tomorrow", "it", "cold"], e: "It will be cold tomorrow", t: "Завтра будет холодно.", h: "tomorrow (завтра) [təˈmɒrəʊ], cold (холодно) [kəʊld]" }
     ]
   },
   "expressions": {
     name: "Устойчивые выражения",
     tag: "expressions",
     items: [
-      { q: "Я голоден. → I ___ hungry.", a: "am", e: "to be hungry = быть голодным" },
-      { q: "Он холоден (ему холодно). → He ___ cold.", a: "is", e: "to be cold = замерзнуть" },
-      { q: "Они правы. → They ___ right.", a: "are", e: "to be right = быть правым" },
-      { q: "Она боится. → She ___ afraid.", a: "is", e: "to be afraid = бояться" },
-      { q: "Мы заняты. → We ___ busy.", a: "are", e: "to be busy = быть занятым" },
-      { q: "Я готов. → I ___ ready.", a: "am", e: "to be ready = быть готовым" },
-      { q: "Ему жарко. → He ___ hot.", a: "is", e: "to be hot = испытывать жару" },
-      { q: "Они опаздывают. → They ___ late.", a: "are", e: "to be late = опаздывать" },
-      { q: "Она больна. → She ___ sick.", a: "is", e: "to be sick = болеть" },
-      { q: "Мы в порядке. → We ___ OK.", a: "are", e: "to be OK" },
-      { q: "Я устал. → I ___ tired.", a: "am", e: "to be tired = устать" },
-      { q: "Он женат. → He ___ married.", a: "is", e: "to be married = быть женатым" },
-      { q: "Они неправы. → They ___ wrong.", a: "are", e: "to be wrong = ошибаться" },
-      { q: "Я удивлен. → I ___ surprised.", a: "am", e: "to be surprised" },
-      { q: "Она заинтересована. → She ___ interested.", a: "is", e: "to be interested" }
+      { q: "Я голоден. → I ___ hungry.", a: "am", e: "to be hungry = быть голодным", t: "Я голоден.", h: "hungry (голодный) [ˈhʌŋɡri]" },
+      { q: "Он холоден (ему холодно). → He ___ cold.", a: "is", e: "to be cold = замерзнуть", t: "Ему холодно.", h: "cold (холодно) [kəʊld]" },
+      { q: "Они правы. → They ___ right.", a: "are", e: "to be right = быть правым", t: "Они правы.", h: "right (правый) [raɪt]" },
+      { q: "Она боится. → She ___ afraid.", a: "is", e: "to be afraid = бояться", t: "Она боится.", h: "afraid (испуганный) [əˈfreɪd]" },
+      { q: "Мы заняты. → We ___ busy.", a: "are", e: "to be busy = быть занятым", t: "Мы заняты.", h: "busy (занятый) [ˈbɪzi]" },
+      { q: "Я готов. → I ___ ready.", a: "am", e: "to be ready = быть готовым", t: "Я готов.", h: "ready (готовый) [ˈredi]" },
+      { q: "Ему жарко. → He ___ hot.", a: "is", e: "to be hot = испытывать жару", t: "Ему жарко.", h: "hot (жарко) [hɒt]" },
+      { q: "Они опаздывают. → They ___ late.", a: "are", e: "to be late = опаздывать", t: "Они опаздывают.", h: "late (поздно) [leɪt]" },
+      { q: "Она больна. → She ___ sick.", a: "is", e: "to be sick = болеть", t: "Она больна.", h: "sick (больной) [sɪk]" },
+      { q: "Мы в порядке. → We ___ OK.", a: "are", e: "to be OK", t: "Мы в порядке.", h: "OK (в порядке) [ˌəʊˈkeɪ]" },
+      { q: "Я устал. → I ___ tired.", a: "am", e: "to be tired = устать", t: "Я устал.", h: "tired (уставший) [ˈtaɪəd]" },
+      { q: "Он женат. → He ___ married.", a: "is", e: "to be married = быть женатым", t: "Он женат.", h: "married (женатый) [ˈmærid]" },
+      { q: "Они неправы. → They ___ wrong.", a: "are", e: "to be wrong = ошибаться", t: "Они неправы.", h: "wrong (неправильный) [rɒŋ]" },
+      { q: "Я удивлен. → I ___ surprised.", a: "am", e: "to be surprised", t: "Я удивлен.", h: "surprised (удивленный) [səˈpraɪzd]" },
+      { q: "Она заинтересована. → She ___ interested.", a: "is", e: "to be interested", t: "Она заинтересована.", h: "interested (заинтересованный) [ˈɪntrəstɪd]" }
     ]
   }
 };
@@ -667,6 +634,8 @@ function renderQuestion() {
   $("#progress-text").textContent = `Вопрос ${qIndex + 1} из ${queue.length} · Счёт: ${score}`;
   
   $("#question-text").textContent = item.q;
+  $("#hint-text").innerHTML = item.h ? `<span style="font-size:13px; color:var(--muted);">💡 ${item.h}</span>` : "";
+  
   $("#feedback").textContent = "";
   $("#feedback").className = "feedback";
   $("#submit-btn").hidden = false;
@@ -755,16 +724,17 @@ function checkAnswer() {
   
   updateStats(item.tag, isCorrect);
 
+  let translationHtml = `<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); font-size:14px; color:var(--muted);"><b>Перевод:</b> ${item.t || ""}</div>`;
+
   if (isCorrect) {
     score++;
-    $("#feedback").textContent = "✅ Верно! " + (item.e || "");
+    $("#feedback").innerHTML = `✅ Верно! ${item.e ? item.e + '<br>' : ''}${translationHtml}`;
     $("#feedback").className = "feedback ok";
     $("#progress-text").textContent = `Вопрос ${qIndex + 1} из ${queue.length} · Счёт: ${score}`;
   } else {
-    $("#feedback").innerHTML = `❌ Ошибка. Правильно: <b>${item.a}</b><br><span style="font-size:13px; color:var(--muted)">${item.e || ""}</span>`;
+    $("#feedback").innerHTML = `❌ Ошибка. Правильно: <b>${item.a}</b><br><span style="font-size:13px; color:var(--muted)">${item.e || ""}</span>${translationHtml}`;
     $("#feedback").className = "feedback bad";
     
-    // Адаптивность
     const categoryItems = DB[item.tag].items;
     let wrongPool = categoryItems.filter(x => x.q !== item.q);
     wrongPool.sort(() => Math.random() - 0.5);
